@@ -40,13 +40,14 @@ None: no manifest, `Cargo.lock` or CI changes.
 ## Risks / blockers
 
 - The iced test checks the button via `Event::Start(true)` click messages and `Header::call_video`; it does not assert the painted tooltip text.
-- The button is greyed in the preview screenshot because `can_join_voice` is false without a Discord connection; that matches the phone button's existing disabled state.
-- Expected UX question: joining with video on sends `Event::Start(true)`, the same action as Start Video Call and Discord's Join Video Call.
+- In the preview screenshots the call buttons are greyed because `can_join_voice` is false in the preview state without a Discord connection; with a connected Discord DM and an ongoing camera call the button is enabled and clicks `Start(true)`, the same action as Start Video Call and Discord's Join Video Call.
 
 ## Screenshots / recordings
 
-Riley's DM open in the local preview with `dm_calls` enabled and someone in the call with their camera on. On `main` the header shows only the phone icon (Join Voice Call); on this branch the video icon stays beside it (Join Video Call). Drawn by the window's software renderer through `iced_test`.
+Top-right of Riley's DM header in the local preview, with `dm_calls` enabled and someone in the call with their camera on. The pointer rests on the new button's spot so its tooltip shows; the images are zoomed crops of that header.
+
+On `main` (before): the header has the phone icon (tooltip **Join Voice Call**), the member list, Inbox and Help; there is no video button. On this branch (after): the phone icon stays and a new video-camera icon appears beside it, with the tooltip **Join Video Call**; clicking it joins with the camera on. Drawn by the window's software renderer through `iced_test`.
 
 | Before | After |
 | --- | --- |
-| ![before](https://raw.githubusercontent.com/jersuxsss/yapfast/pr-assets/join-video-before.png) | ![after](https://raw.githubusercontent.com/jersuxsss/yapfast/pr-assets/join-video-after.png) |
+| ![before](https://raw.githubusercontent.com/jersuxsss/yapfast/pr-assets/join-video-before-header.png) | ![after](https://raw.githubusercontent.com/jersuxsss/yapfast/pr-assets/join-video-after-header.png) |
